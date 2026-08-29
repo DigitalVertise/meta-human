@@ -60,9 +60,14 @@ class HfSpaceRunner(Runner):
 
         metrics = probe_video(destination)
         metrics.unavailable.setdefault("peak_vram_gb", "shared Space hardware is not observable")
+        # Wall clock on a free Space is dominated by queueing and cold starts,
+        # so it says nothing about the model's throughput.
         wall = time.time() - started
-        if metrics.duration_s:
-            metrics.realtime_factor = metrics.duration_s / wall if wall > 0 else None
+        metrics.realtime_factor = None
+        metrics.unavailable.setdefault(
+            "realtime_factor",
+            f"free Space wall clock ({wall:.0f}s) includes queueing; not indicative",
+        )
         return RunOutcome(ok=True, artifact=str(destination), metrics=metrics)
 
 

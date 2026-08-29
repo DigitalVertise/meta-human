@@ -38,6 +38,10 @@ class Ranked:
     measured_keys: List[str]
 
     @property
+    def has_artifact(self) -> bool:
+        return self.record.artifact is not None
+
+    @property
     def verified(self) -> bool:
         return self.record.ok and self.record.tier.is_measured
 
@@ -76,7 +80,12 @@ def rank(
             continue
         value, measured = score(record, mode)
         ranked.append(Ranked(candidate, record, value, measured))
-    ranked.sort(key=lambda item: (item.score, item.record.tier.rank * -1), reverse=True)
+    # Evidence beats arithmetic: a candidate with a generated artifact always
+    # precedes one ranked purely on vendor claims, whatever the scores say.
+    ranked.sort(
+        key=lambda item: (item.record.artifact is not None, item.score, -item.record.tier.rank),
+        reverse=True,
+    )
     return ranked
 
 

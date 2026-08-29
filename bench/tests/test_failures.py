@@ -64,3 +64,8 @@ def test_input_modality_mutation_swaps_kind():
 
 def test_incompatible_has_no_recovery():
     assert next_mutation(FailureClass.INCOMPATIBLE, set()) is None
+
+
+def test_space_gpu_quota_is_incompatible_not_unknown():
+    error = "AppError: The requested GPU duration (180s) is larger than the maximum allowed"
+    assert classify(error) is FailureClass.INCOMPATIBLE

@@ -41,7 +41,7 @@ _PATTERNS: List[tuple] = [
     (FailureClass.COLD_START, r"cold start|model is (still )?(loading|booting)|starting container"),
     (FailureClass.TRANSIENT, r"\b(429|500|502|503|504)\b|timed? ?out|connection (reset|refused|aborted)|temporarily unavailable"),
     (FailureClass.INPUT_MODALITY, r"expected a (driving )?video|requires a still image|unsupported input|invalid input kind"),
-    (FailureClass.INCOMPATIBLE, r"not supported on this platform|requires cuda|no gpu available|unsupported architecture"),
+    (FailureClass.INCOMPATIBLE, r"not supported on this platform|requires cuda|no gpu available|unsupported architecture|gpu duration \(\d+s\) is larger than the maximum|gpu quota"),
 ]
 
 

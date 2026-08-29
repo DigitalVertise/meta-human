@@ -28,6 +28,18 @@ def test_score_ignores_unmeasured_metrics_instead_of_zeroing_them():
     assert partial[1] == ["realtime_factor"]
 
 
+def test_generated_artifact_outranks_higher_scoring_claims():
+    candidates = [candidate("a"), candidate("b")]
+    generated = record("b", Tier.T1_SPACE, fps=10.0)
+    generated.artifact = "/tmp/b.mp4"
+    records = [record("a", Tier.T0_CLAIMS, fps=30.0, realtime_factor=1.5), generated]
+
+    ranked = rank(candidates, records, Mode.REALTIME)
+
+    assert [item.candidate.id for item in ranked] == ["b", "a"]
+    assert ranked[1].score > ranked[0].score
+
+
 def test_measured_evidence_outranks_equal_claims():
     candidates = [candidate("a"), candidate("b")]
     records = [
