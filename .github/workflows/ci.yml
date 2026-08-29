@@ -11,6 +11,7 @@ on:
       - 'src/**'
       - 'public/**'
       - 'server/**'
+      - 'bench/**'
       - 'index.html'
       - 'package.json'
       - 'package-lock.json'
@@ -23,6 +24,7 @@ on:
       - 'src/**'
       - 'public/**'
       - 'server/**'
+      - 'bench/**'
       - 'index.html'
       - 'package.json'
       - 'package-lock.json'
@@ -43,6 +45,7 @@ jobs:
     outputs:
       frontend: ${{ steps.filter.outputs.frontend }}
       backend: ${{ steps.filter.outputs.backend }}
+      bench: ${{ steps.filter.outputs.bench }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -67,6 +70,9 @@ jobs:
             backend:
               - '.github/workflows/ci.yml'
               - 'server/**'
+            bench:
+              - '.github/workflows/ci.yml'
+              - 'bench/**'
 
   frontend:
     needs: changes
@@ -120,3 +126,25 @@ jobs:
 
       - name: Compile backend
         run: python -m compileall server/app
+
+  bench:
+    needs: changes
+    if: needs.changes.outputs.bench == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install pytest
+        run: python -m pip install pytest
+
+      # The harness core is standard library only; the optional tier clients
+      # (gradio/replicate/fal) are not needed to exercise the loop-back logic.
+      - name: Test harness
+        run: python -m pytest
+        working-directory: bench

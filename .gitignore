@@ -53,5 +53,14 @@ build/
 *.swo
 *~
 
+# Benchmark harness: generated test media and run output
+# (RESULTS.md is the deliverable and stays tracked)
+bench/inputs/*.png
+bench/inputs/*.wav
+bench/inputs/*.mp3
+bench/inputs/*.mp4
+bench/results/*
+!bench/results/RESULTS.md
+
 # OS
 Thumbs.dbcoverage/
