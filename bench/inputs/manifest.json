@@ -1,0 +1,39 @@
+{
+  "$comment": "Frozen test set. Media is not committed (binary churn); `python bench/make_inputs.py` materialises it deterministically from these sources.",
+  "portraits": [
+    {
+      "id": "portrait_en",
+      "file": "portrait_en.png",
+      "source": "https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/diffusers/input_image_vermeer.png",
+      "licence": "public domain (Vermeer, Girl with a Pearl Earring)",
+      "notes": "Frontal, neutral expression, single face."
+    }
+  ],
+  "audio": [
+    {
+      "id": "speech_en",
+      "file": "speech_en.wav",
+      "voice": "en-US-AriaNeural",
+      "language": "en",
+      "text": "Hello, I am your digital human assistant. I can answer questions, explain products, and hold a natural conversation with you in real time.",
+      "notes": "Primary language. ~9 seconds."
+    },
+    {
+      "id": "speech_ar",
+      "file": "speech_ar.wav",
+      "voice": "ar-EG-SalmaNeural",
+      "language": "ar",
+      "text": "مرحبا، أنا مساعدك الرقمي. يمكنني الإجابة عن أسئلتك وشرح المنتجات والتحدث معك بشكل طبيعي.",
+      "notes": "Secondary language; scored separately, must not gate selection."
+    }
+  ],
+  "driving_videos": [
+    {
+      "id": "driving_en",
+      "file": "driving_en.mp4",
+      "from_portrait": "portrait_en.png",
+      "seconds": 10,
+      "notes": "Static 512x512 idle clip. MuseTalk-style models inpaint a mouth onto video and cannot take a still."
+    }
+  ]
+}

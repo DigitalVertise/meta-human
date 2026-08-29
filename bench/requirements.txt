@@ -1,0 +1,6 @@
+# Core harness runs on the standard library alone; these enable extra tiers.
+pytest==8.3.3          # tests
+gradio-client==1.4.3   # T1: free Hugging Face Spaces
+replicate==1.0.4       # T2: Replicate hosted inference
+fal-client==0.5.6      # T2: fal.ai hosted inference
+edge-tts==6.1.19       # make_inputs.py: frozen speech clips

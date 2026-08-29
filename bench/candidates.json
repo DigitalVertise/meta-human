@@ -1,0 +1,152 @@
+{
+  "$comment": "Frozen shortlist for DIG-12. Only permissively licensed models can win; others are kept for reference and reported as excluded.",
+  "candidates": [
+    {
+      "id": "ditto",
+      "name": "Ditto (ditto-talkinghead)",
+      "hf_repo": "digital-avatar/ditto-talkinghead",
+      "license": "apache-2.0",
+      "modes": ["realtime", "offline"],
+      "input_kind": "still",
+      "claims": {
+        "fps": 30.0,
+        "first_frame_latency_s": 0.3,
+        "max_resolution": "512x512",
+        "source_url": "https://huggingface.co/digital-avatar/ditto-talkinghead"
+      },
+      "space": null,
+      "selfhost": {
+        "git_url": "https://github.com/antgroup/ditto-talkinghead",
+        "entrypoint": "python inference.py",
+        "weights": ["digital-avatar/ditto-talkinghead"],
+        "min_vram_gb": 12,
+        "default_gpus": 1
+      },
+      "notes": "Streaming-oriented; primary realtime candidate. Code is Apache-2.0 but the HF weights repo publishes no licence tag — confirm before shipping. No running Space."
+    },
+    {
+      "id": "musetalk",
+      "name": "MuseTalk 1.5",
+      "hf_repo": "TMElyralab/MuseTalk",
+      "license": "creativeml-openrail-m",
+      "modes": ["realtime", "offline"],
+      "input_kind": "driving_video",
+      "claims": {
+        "fps": 30.0,
+        "max_resolution": "256x256 mouth region",
+        "source_url": "https://huggingface.co/TMElyralab/MuseTalk"
+      },
+      "space": {
+        "space_id": "trymonolith/MuseTalk",
+        "api_name": "/generate_lipsync_video",
+        "args": ["$audio", "$driving_video", 25, "Medium"]
+      },
+      "selfhost": {
+        "git_url": "https://github.com/TMElyralab/MuseTalk",
+        "entrypoint": "python -m scripts.inference",
+        "weights": ["TMElyralab/MuseTalk"],
+        "min_vram_gb": 8,
+        "default_gpus": 1
+      },
+      "notes": "Inpaints the mouth on a driving video; needs a looping idle clip, not a still. Code MIT, weights CreativeML OpenRAIL-M (commercial use allowed with use-based restrictions)."
+    },
+    {
+      "id": "longcat_avatar",
+      "name": "LongCat-Video-Avatar 1.5",
+      "hf_repo": "meituan-longcat/LongCat-Video-Avatar-1.5",
+      "license": "mit",
+      "modes": ["offline"],
+      "input_kind": "still",
+      "claims": {
+        "max_resolution": "720p",
+        "source_url": "https://huggingface.co/meituan-longcat/LongCat-Video-Avatar-1.5"
+      },
+      "selfhost": {
+        "git_url": "https://github.com/meituan-longcat/LongCat-Video",
+        "entrypoint": "python run_demo_audio_condition.py",
+        "weights": ["meituan-longcat/LongCat-Video-Avatar-1.5"],
+        "min_vram_gb": 48,
+        "default_gpus": 8
+      },
+      "notes": "Long-horizon video generation; primary offline candidate, heavy VRAM."
+    },
+    {
+      "id": "livetalk",
+      "name": "LiveTalk-1.3B-V0.1",
+      "hf_repo": "GAIR/LiveTalk-1.3B-V0.1",
+      "license": "apache-2.0",
+      "modes": ["realtime", "offline"],
+      "input_kind": "still",
+      "claims": { "source_url": "https://huggingface.co/GAIR/LiveTalk-1.3B-V0.1" },
+      "selfhost": {
+        "git_url": "https://github.com/GAIR-NLP/LiveTalk",
+        "entrypoint": "python inference.py",
+        "weights": ["GAIR/LiveTalk-1.3B-V0.1"],
+        "min_vram_gb": 24,
+        "default_gpus": 1
+      },
+      "notes": "Newest of the shortlist; realtime claims unverified. No running Space."
+    },
+    {
+      "id": "hunyuan_avatar",
+      "name": "HunyuanVideo-Avatar",
+      "hf_repo": "tencent/HunyuanVideo-Avatar",
+      "license": "tencent-hunyuan-community",
+      "modes": ["offline"],
+      "input_kind": "still",
+      "claims": {
+        "max_resolution": "720p",
+        "source_url": "https://huggingface.co/tencent/HunyuanVideo-Avatar"
+      },
+      "selfhost": {
+        "git_url": "https://github.com/Tencent-Hunyuan/HunyuanVideo-Avatar",
+        "entrypoint": "python hymm_sp/sample_gpu_poor.py",
+        "weights": ["tencent/HunyuanVideo-Avatar"],
+        "min_vram_gb": 80,
+        "default_gpus": 8
+      },
+      "notes": "Quality ceiling / reference only. Community licence restricts EU/UK/KR and >100M MAU."
+    },
+    {
+      "id": "latentsync",
+      "name": "LatentSync 1.6",
+      "hf_repo": "ByteDance/LatentSync-1.6",
+      "license": "openrail++",
+      "modes": ["offline"],
+      "input_kind": "driving_video",
+      "claims": { "source_url": "https://huggingface.co/ByteDance/LatentSync-1.6" },
+      "space": {
+        "space_id": "fffiloni/LatentSync",
+        "api_name": "/generate_lip_sync_video",
+        "args": ["$driving_video", "$audio"]
+      },
+      "selfhost": {
+        "git_url": "https://github.com/bytedance/LatentSync",
+        "entrypoint": "python -m scripts.inference",
+        "weights": ["ByteDance/LatentSync-1.6"],
+        "min_vram_gb": 20,
+        "default_gpus": 1
+      },
+      "notes": "Mouth-region lip sync on a driving video. OpenRAIL++: commercial use allowed with use-based restrictions."
+    },
+    {
+      "id": "moda",
+      "name": "MoDA",
+      "hf_repo": "lixinyyang/MoDA",
+      "license": "unlicensed",
+      "modes": ["realtime", "offline"],
+      "input_kind": "still",
+      "claims": { "source_url": "https://github.com/lixinyyang/MoDA" },
+      "space": {
+        "space_id": "multimodalart/MoDA-fast-talking-head",
+        "api_name": "/generate_motion",
+        "args": ["$portrait", "$audio", "Neutral", 1.2]
+      },
+      "notes": "Audio-driven from a single still, fast. Upstream repo ships no LICENSE, so it cannot take a chain slot until that changes — measured here as a quality reference."
+    }
+  ],
+  "excluded": {
+    "SyncTalk": "NeRF, per-identity training required; incompatible with arbitrary user portraits.",
+    "Hallo-Live": "No permissive commercial licence published; superseded by faster candidates."
+  }
+}
